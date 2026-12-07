@@ -12,7 +12,7 @@ Windows 10 / 11 64 位 · 免安装 · 全本地解析 · 免费使用
 
 | 方式 | 链接 |
 |---|---|
-| 最新版压缩包（直链） | [文献引用助手_v2.4_win64.zip](https://github.com/shuke-bio/CitationHelper/releases/latest/download/CitationHelper_v2.4_win64.zip) |
+| 最新版压缩包（直链） | [CitationHelper_v2.4_win64.zip](https://github.com/shuke-bio/CitationHelper/releases/latest/download/CitationHelper_v2.4_win64.zip) |
 | 全部版本 | [Releases](https://github.com/shuke-bio/CitationHelper/releases) |
 
 **v2.4 · 69.6 MB · ZIP 已包含全部运行库**
@@ -26,7 +26,7 @@ SHA256（大写）:
 校验方法（在 ZIP 所在目录打开 PowerShell）：
 
 ```powershell
-Get-FileHash .\文献引用助手_v2.4_win64.zip -Algorithm SHA256
+Get-FileHash .\CitationHelper_v2.4_win64.zip -Algorithm SHA256
 ```
 
 ### 使用
