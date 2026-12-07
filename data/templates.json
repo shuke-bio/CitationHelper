@@ -1,0 +1,2729 @@
+{
+ "version": 1,
+ "templates": [
+  {
+   "id": "plant-cell",
+   "name": "Plant Cell",
+   "name_cn": "植物细胞",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "The Plant Cell",
+   "journal_abbr": "Plant Cell",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 10,
+    "et_al": "et al.",
+    "no_et_al_below": 11,
+    "cjk_sep": ", "
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true,
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "ASPB 风格：作者姓+名缩写无点，年份括号，刊名缩写斜体，卷: 页。",
+   "sample": "Smith JA, Jones B, Wang C (2020) Article title here. Plant Cell 32: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "plant-physiology",
+   "name": "Plant Physiology",
+   "name_cn": "植物生理学",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Plant Physiology",
+   "journal_abbr": "Plant Physiol",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 10,
+    "et_al": "et al.",
+    "no_et_al_below": 11,
+    "cjk_sep": ", "
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true,
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "ASPB 风格：与 Plant Cell 相同，刊名缩写去句点。",
+   "sample": "Smith JA, Jones B, Wang C (2020) Article title here. Plant Physiol 182: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "new-phytologist",
+   "name": "New Phytologist",
+   "name_cn": "新植物学家",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "New Phytologist",
+   "journal_abbr": "New Phytol",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "last_sep": " and ",
+    "max_count": 10,
+    "et_al": "et al.",
+    "no_et_al_below": 0,
+    "min_count": 11
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Wiley 风格：年份括号，刊名用全称斜体，11 位以上作者截断为前 10 位 + et al.。",
+   "sample": "Smith, J.A., Jones, B. and Wang, C. (2020) Article title here. New Phytologist 225: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "molecular-plant",
+   "name": "Molecular Plant",
+   "name_cn": "分子植物",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Molecular Plant",
+   "journal_abbr": "Mol. Plant",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "last_sep": ", and ",
+    "max_count": 10,
+    "et_al": "et al.",
+    "min_count": 11
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ", "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Cell Press 风格：年后句点，刊名缩写斜体，卷, 页（逗号），11 位以上作者截断为前 10 位。",
+   "sample": "Smith, J.A., Jones, B., and Wang, C. (2020). Article title here. Mol. Plant 13, 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "the-plant-journal",
+   "name": "The Plant Journal",
+   "name_cn": "植物杂志",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "The Plant Journal",
+   "journal_abbr": "Plant J.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "last_sep": " and ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "no_et_al_below": 0,
+    "min_count": 10
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Wiley 风格：10 位以上作者截断为前 3 位 + et al.。",
+   "sample": "Smith, J.A., Jones, B. and Wang, C. (2020) Article title here. Plant J. 101: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "plant-biotechnology-journal",
+   "name": "Plant Biotechnology Journal",
+   "name_cn": "植物生物技术杂志",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Plant Biotechnology Journal",
+   "journal_abbr": "Plant Biotechnol. J.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "last_sep": " and ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 0,
+    "min_count": 8
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Wiley 风格：8 位以上作者截断为前 6 位 + et al.。",
+   "sample": "Smith, J.A., Jones, B. and Wang, C. (2020) Article title here. Plant Biotechnol. J. 18: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "plant-cell-and-environment",
+   "name": "Plant, Cell & Environment",
+   "name_cn": "植物、细胞与环境",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Plant, Cell & Environment",
+   "journal_abbr": "Plant Cell Environ.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "last_sep": " & ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 0,
+    "min_count": 8,
+    "use_last": true
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Wiley 风格：末位作者用 & 连接；8 位以上列前 6 位 + … + 末位作者（样例句为 3 作者情形）。",
+   "sample": "Smith, J.A., Jones, B. & Wang, C. (2020) Article title here. Plant Cell Environ. 43: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "nature-plants",
+   "name": "Nature Plants",
+   "name_cn": "自然·植物",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Nature Plants",
+   "journal_abbr": "Nat. Plants",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot_space",
+    "sep": ", ",
+    "last_sep": " & ",
+    "oxford_comma": false,
+    "max_count": 5,
+    "et_al": "et al.",
+    "no_et_al_below": 6
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ", "
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Nature 风格：年份放在最后括号内，卷后用逗号。",
+   "sample": "Smith, J. A., Jones, B. & Wang, C. Article title here. Nat. Plants 6, 123-130 (2020).",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "trends-in-plant-science",
+   "name": "Trends in Plant Science",
+   "name_cn": "植物科学趋势",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Trends in Plant Science",
+   "journal_abbr": "Trends Plant Sci.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "last_sep": ", and ",
+    "max_count": 0,
+    "et_al": "et al."
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ", "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Cell Press 风格，与 Molecular Plant 相同。",
+   "sample": "Smith, J.A., Jones, B., and Wang, C. (2020). Article title here. Trends Plant Sci. 25, 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "plant-communications",
+   "name": "Plant Communications",
+   "name_cn": "植物通讯",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Plant Communications",
+   "journal_abbr": "Plant Commun.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "last_sep": ", and ",
+    "max_count": 0,
+    "et_al": "et al."
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ", "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Cell Press 风格。",
+   "sample": "Smith, J.A., Jones, B., and Wang, C. (2020). Article title here. Plant Commun. 1, 100-110.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "journal-of-integrative-plant-biology",
+   "name": "Journal of Integrative Plant Biology",
+   "name_cn": "整合植物生物学杂志（JIPB）",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Journal of Integrative Plant Biology",
+   "journal_abbr": "J. Integr. Plant Biol.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "last_sep": " and ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Wiley 风格，刊名缩写带句点。",
+   "sample": "Smith, J.A., Jones, B. and Wang, C. (2020) Article title here. J. Integr. Plant Biol. 62: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "science-china-life-sciences",
+   "name": "Science China Life Sciences",
+   "name_cn": "中国科学：生命科学",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Science China Life Sciences",
+   "journal_abbr": "Sci. China Life Sci.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Springer 风格：作者逗号分隔，刊名缩写无点。",
+   "sample": "Smith, J.A., Jones, B., Wang, C. (2020) Article title here. Sci China Life Sci 63: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "annual-review-of-plant-biology",
+   "name": "Annual Review of Plant Biology",
+   "name_cn": "植物生物学年度评论",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Annual Review of Plant Biology",
+   "journal_abbr": "Annu. Rev. Plant Biol.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "max_count": 0,
+    "et_al": "et al.",
+    "no_et_al_below": 0
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Annual Reviews 风格：作者全列，刊名缩写斜体。",
+   "sample": "Smith, J.A., Jones, B., Wang, C. (2020) Article title here. Annu. Rev. Plant Biol. 71: 1-30.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "plant-phenomics",
+   "name": "Plant Phenomics",
+   "name_cn": "植物表型组学",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Plant Phenomics",
+   "journal_abbr": "Plant Phenomics",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 10,
+    "et_al": "et al.",
+    "no_et_al_below": 11,
+    "cjk_sep": ", "
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume_or_year",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Science Partner Journal 风格：刊名全称，卷号位置用年份，卷: 文章号。",
+   "sample": "Smith JA, Jones B, Wang C (2020) Article title here. Plant Phenomics 2020: 123.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "horticultural-plant-journal",
+   "name": "Horticultural Plant Journal",
+   "name_cn": "园艺植物学报",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Horticultural Plant Journal",
+   "journal_abbr": "Hortic. Plant J.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Elsevier/KeAi 风格：作者姓+名缩写无点。",
+   "sample": "Smith JA, Jones B, Wang C (2020) Article title here. Hortic Plant J 6: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "the-crop-journal",
+   "name": "The Crop Journal",
+   "name_cn": "作物学报（英文版）",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "The Crop Journal",
+   "journal_abbr": "Crop J.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Elsevier/KeAi 风格。",
+   "sample": "Smith JA, Jones B, Wang C (2020) Article title here. Crop J 8: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "theoretical-and-applied-genetics",
+   "name": "Theoretical and Applied Genetics",
+   "name_cn": "理论与应用遗传学",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Theoretical and Applied Genetics",
+   "journal_abbr": "Theor. Appl. Genet.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Springer 风格。",
+   "sample": "Smith, J.A., Jones, B., Wang, C. (2020) Article title here. Theor Appl Genet 133: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "rice",
+   "name": "Rice",
+   "name_cn": "稻（Rice）",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Rice",
+   "journal_abbr": "Rice",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Springer 风格，电子刊常用文章号代替页码。",
+   "sample": "Smith, J.A., Jones, B., Wang, C. (2020) Article title here. Rice 13: 89.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "journal-of-integrative-agriculture",
+   "name": "Journal of Integrative Agriculture",
+   "name_cn": "农业集成学报",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Journal of Integrative Agriculture",
+   "journal_abbr": "J. Integr. Agric.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Elsevier 风格。",
+   "sample": "Smith JA, Jones B, Wang C (2020) Article title here. J Integr Agric 19: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "field-crops-research",
+   "name": "Field Crops Research",
+   "name_cn": "大田作物研究",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Field Crops Research",
+   "journal_abbr": "Field Crops Res.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Elsevier 风格。",
+   "sample": "Smith JA, Jones B, Wang C (2020) Article title here. Field Crops Res 250: 107-120.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "pest-management-science",
+   "name": "Pest Management Science",
+   "name_cn": "害虫管理科学",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Pest Management Science",
+   "journal_abbr": "Pest Manag. Sci.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "last_sep": " and ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Wiley 风格。",
+   "sample": "Smith, J.A., Jones, B. and Wang, C. (2020) Article title here. Pest Manag. Sci. 76: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "postharvest-biology-and-technology",
+   "name": "Postharvest Biology and Technology",
+   "name_cn": "采后生物学与技术",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Postharvest Biology and Technology",
+   "journal_abbr": "Postharvest Biol. Technol.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Elsevier 风格。",
+   "sample": "Smith JA, Jones B, Wang C (2020) Article title here. Postharvest Biol Technol 170: 111-320.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "agriculture-ecosystems-and-environment",
+   "name": "Agriculture, Ecosystems & Environment",
+   "name_cn": "农业、生态系统与环境",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Agriculture, Ecosystems & Environment",
+   "journal_abbr": "Agric. Ecosyst. Environ.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Elsevier 风格。",
+   "sample": "Smith JA, Jones B, Wang C (2020) Article title here. Agric Ecosyst Environ 300: 107-000.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "plant-diversity",
+   "name": "Plant Diversity",
+   "name_cn": "植物多样性",
+   "group": "SCI 一区（中科院 2025）",
+   "journal_full": "Plant Diversity",
+   "journal_abbr": "Plant Divers.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Elsevier/KeAi 风格：作者姓+名缩写无点，年份括号，卷: 页。",
+   "sample": "Smith JA, Jones B, Wang C (2020) Article title here. Plant Divers 45: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "journal-of-experimental-botany",
+   "name": "Journal of Experimental Botany",
+   "name_cn": "实验植物学杂志",
+   "group": "SCI 二区（中科院 2025）",
+   "journal_full": "Journal of Experimental Botany",
+   "journal_abbr": "J. Exp. Bot.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "last_sep": " and ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "no_et_al_below": 0,
+    "min_count": 11
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ", "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Oxford 风格：刊名缩写带句点，卷后用逗号；11 位以上作者截断为前 3 位 + et al.。",
+   "sample": "Smith, J.A., Jones, B. and Wang, C. (2020) Article title here. J. Exp. Bot. 71, 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "annals-of-botany",
+   "name": "Annals of Botany",
+   "name_cn": "植物学年鉴",
+   "group": "SCI 二区（中科院 2025）",
+   "journal_full": "Annals of Botany",
+   "journal_abbr": "Ann. Bot.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "last_sep": " and ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "no_et_al_below": 0,
+    "min_count": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": ". "
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "journal",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Oxford 风格：年份无括号且后接句点，刊名全称斜体，卷: 页；7 位以上作者截断为前 3 位。",
+   "sample": "Smith, J.A., Jones, B. and Wang, C. 2020. Article title here. Annals of Botany 125: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "plant-science",
+   "name": "Plant Science",
+   "name_cn": "植物科学",
+   "group": "SCI 二区（中科院 2025）",
+   "journal_full": "Plant Science",
+   "journal_abbr": "Plant Sci.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Elsevier 风格。",
+   "sample": "Smith JA, Jones B, Wang C (2020) Article title here. Plant Sci 300: 110-000.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "frontiers-in-plant-science",
+   "name": "Frontiers in Plant Science",
+   "name_cn": "植物科学前沿",
+   "group": "SCI 二区（中科院 2025）",
+   "journal_full": "Frontiers in Plant Science",
+   "journal_abbr": "Front. Plant Sci.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot_space",
+    "sep": ", ",
+    "last_sep": " and ",
+    "max_count": 0,
+    "et_al": "et al."
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Frontiers 风格：名缩写带点带空格，刊名缩写保留句点，卷: 文章号。",
+   "sample": "Smith, J. A., Jones, B. and Wang, C. (2020) Article title here. Front. Plant Sci. 11: 1234.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "bmc-plant-biology",
+   "name": "BMC Plant Biology",
+   "name_cn": "BMC 植物生物学",
+   "group": "SCI 二区（中科院 2025）",
+   "journal_full": "BMC Plant Biology",
+   "journal_abbr": "BMC Plant Biol.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "year",
+     "lead": ". "
+    },
+    {
+     "tag": "volume",
+     "lead": ";"
+    },
+    {
+     "tag": "pages",
+     "lead": ":"
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "BMC/Vancouver 风格：作者姓+名缩写，年份;卷:文章号。",
+   "sample": "Smith JA, Jones B, Wang C. Article title here. BMC Plant Biol. 2020;20:123.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "plant-cell-reports",
+   "name": "Plant Cell Reports",
+   "name_cn": "植物细胞报告",
+   "group": "SCI 二区（中科院 2025）",
+   "journal_full": "Plant Cell Reports",
+   "journal_abbr": "Plant Cell Rep.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Springer 风格。",
+   "sample": "Smith, J.A., Jones, B., Wang, C. (2020) Article title here. Plant Cell Rep 39: 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "environmental-and-experimental-botany",
+   "name": "Environmental and Experimental Botany",
+   "name_cn": "环境与实验植物学",
+   "group": "SCI 二区（中科院 2025）",
+   "journal_full": "Environmental and Experimental Botany",
+   "journal_abbr": "Environ. Exp. Bot.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Elsevier 风格。",
+   "sample": "Smith JA, Jones B, Wang C (2020) Article title here. Environ Exp Bot 170: 103-000.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "journal-of-plant-physiology",
+   "name": "Journal of Plant Physiology",
+   "name_cn": "植物生理学杂志",
+   "group": "SCI 二区（中科院 2025）",
+   "journal_full": "Journal of Plant Physiology",
+   "journal_abbr": "J. Plant Physiol.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "strip_periods": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Elsevier 风格。",
+   "sample": "Smith JA, Jones B, Wang C (2020) Article title here. J Plant Physiol 250: 153-000.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "cn-hereditas",
+   "name": "遗传（Hereditas）",
+   "name_cn": "遗传",
+   "group": "中文核心（植物类）",
+   "journal_full": "遗传",
+   "journal_abbr": "Hereditas",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "space",
+    "family_upper": true,
+    "sep": ", ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "et_al_cjk": "等",
+    "cjk_sep": ", ",
+    "no_et_al_below": 4
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "type_mark"
+    },
+    {
+     "tag": "journal",
+     "lead": ". "
+    },
+    {
+     "tag": "year",
+     "lead": ", "
+    },
+    {
+     "tag": "volume",
+     "lead": ", "
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "GB/T 7714 顺序编码制：中文作者全名，英文作者姓全大写+名缩写，题名[J]，年, 卷(期): 页。",
+   "sample": "张三, 李四, 王五. 水稻耐盐基因研究进展[J]. 遗传, 2020, 42(3): 123-130.",
+   "options": {
+    "italic_journal": false
+   }
+  },
+  {
+   "id": "cn-acta-agronomica",
+   "name": "作物学报",
+   "name_cn": "作物学报",
+   "group": "中文核心（植物类）",
+   "journal_full": "作物学报",
+   "journal_abbr": "Acta Agron. Sin.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "space",
+    "family_upper": true,
+    "sep": ", ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "et_al_cjk": "等",
+    "cjk_sep": ", ",
+    "no_et_al_below": 4
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "type_mark"
+    },
+    {
+     "tag": "journal",
+     "lead": ". "
+    },
+    {
+     "tag": "year",
+     "lead": ", "
+    },
+    {
+     "tag": "volume",
+     "lead": ", "
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "GB/T 7714 顺序编码制，与遗传基本一致。",
+   "sample": "张三, 李四, 王五. 水稻耐盐性QTL定位[J]. 作物学报, 2020, 46(3): 123-130.",
+   "options": {
+    "italic_journal": false
+   }
+  },
+  {
+   "id": "cn-plant-genetic-resources",
+   "name": "植物遗传资源学报",
+   "name_cn": "植物遗传资源学报",
+   "group": "中文核心（植物类）",
+   "journal_full": "植物遗传资源学报",
+   "journal_abbr": "J. Plant Genet. Resour.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "space",
+    "family_upper": true,
+    "sep": ", ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "et_al_cjk": "等",
+    "cjk_sep": ", ",
+    "no_et_al_below": 4
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "type_mark"
+    },
+    {
+     "tag": "journal",
+     "lead": ". "
+    },
+    {
+     "tag": "year",
+     "lead": ", "
+    },
+    {
+     "tag": "volume",
+     "lead": ", "
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "GB/T 7714 顺序编码制。",
+   "sample": "张三, 李四, 王五. 水稻种质资源耐盐性评价[J]. 植物遗传资源学报, 2020, 21(3): 123-130.",
+   "options": {
+    "italic_journal": false
+   }
+  },
+  {
+   "id": "cn-biotechnol-bull",
+   "name": "生物技术通报",
+   "name_cn": "生物技术通报",
+   "group": "中文核心（植物类）",
+   "journal_full": "生物技术通报",
+   "journal_abbr": "Biotechnol. Bull.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "space",
+    "family_upper": true,
+    "sep": ", ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "et_al_cjk": "等",
+    "cjk_sep": ", ",
+    "no_et_al_below": 4
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "type_mark"
+    },
+    {
+     "tag": "journal",
+     "lead": ". "
+    },
+    {
+     "tag": "year",
+     "lead": ", "
+    },
+    {
+     "tag": "volume",
+     "lead": ", "
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "GB/T 7714 顺序编码制。",
+   "sample": "张三, 李四, 王五. OsNHX1基因克隆与耐盐性分析[J]. 生物技术通报, 2020, 36(3): 123-130.",
+   "options": {
+    "italic_journal": false
+   }
+  },
+  {
+   "id": "cn-scientia-agricultura",
+   "name": "中国农业科学",
+   "name_cn": "中国农业科学",
+   "group": "中文核心（植物类）",
+   "journal_full": "中国农业科学",
+   "journal_abbr": "Sci. Agric. Sin.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "space",
+    "family_upper": true,
+    "sep": ", ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "et_al_cjk": "等",
+    "cjk_sep": ", ",
+    "no_et_al_below": 4
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "type_mark"
+    },
+    {
+     "tag": "journal",
+     "lead": ". "
+    },
+    {
+     "tag": "year",
+     "lead": ", "
+    },
+    {
+     "tag": "volume",
+     "lead": ", "
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "GB/T 7714 顺序编码制。",
+   "sample": "张三, 李四, 王五. 水稻耐盐机制研究[J]. 中国农业科学, 2020, 53(3): 123-130.",
+   "options": {
+    "italic_journal": false
+   }
+  },
+  {
+   "id": "cn-bulletin-botany",
+   "name": "植物学报",
+   "name_cn": "植物学报",
+   "group": "中文核心（植物类）",
+   "journal_full": "植物学报",
+   "journal_abbr": "Chin. Bull. Bot.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "space",
+    "family_upper": true,
+    "sep": ", ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "et_al_cjk": "等",
+    "cjk_sep": ", ",
+    "no_et_al_below": 4
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "type_mark"
+    },
+    {
+     "tag": "journal",
+     "lead": ". "
+    },
+    {
+     "tag": "year",
+     "lead": ", "
+    },
+    {
+     "tag": "volume",
+     "lead": ", "
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "GB/T 7714 顺序编码制。",
+   "sample": "张三, 李四, 王五. 水稻耐盐基因功能研究[J]. 植物学报, 2020, 55(3): 123-130.",
+   "options": {
+    "italic_journal": false
+   }
+  },
+  {
+   "id": "cn-molecular-plant-breeding",
+   "name": "分子植物育种",
+   "name_cn": "分子植物育种",
+   "group": "中文核心（植物类）",
+   "journal_full": "分子植物育种",
+   "journal_abbr": "Mol. Plant Breed.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "space",
+    "family_upper": true,
+    "sep": ", ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "et_al_cjk": "等",
+    "cjk_sep": ", ",
+    "no_et_al_below": 4
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "type_mark"
+    },
+    {
+     "tag": "journal",
+     "lead": ". "
+    },
+    {
+     "tag": "year",
+     "lead": ", "
+    },
+    {
+     "tag": "volume",
+     "lead": ", "
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "GB/T 7714 顺序编码制。",
+   "sample": "张三, 李四, 王五. 水稻耐盐相关基因挖掘[J]. 分子植物育种, 2020, 18(3): 123-130.",
+   "options": {
+    "italic_journal": false
+   }
+  },
+  {
+   "id": "cn-rice-science",
+   "name": "中国水稻科学",
+   "name_cn": "中国水稻科学",
+   "group": "中文核心（植物类）",
+   "journal_full": "中国水稻科学",
+   "journal_abbr": "Chin. J. Rice Sci.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "space",
+    "family_upper": true,
+    "sep": ", ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "et_al_cjk": "等",
+    "cjk_sep": ", ",
+    "no_et_al_below": 4
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "type_mark"
+    },
+    {
+     "tag": "journal",
+     "lead": ". "
+    },
+    {
+     "tag": "year",
+     "lead": ", "
+    },
+    {
+     "tag": "volume",
+     "lead": ", "
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "GB/T 7714 顺序编码制。",
+   "sample": "张三, 李四, 王五. 水稻萌发期耐盐性评价[J]. 中国水稻科学, 2020, 34(3): 123-130.",
+   "options": {
+    "italic_journal": false
+   }
+  },
+  {
+   "id": "cn-journal-of-agricultural-biotechnology",
+   "name": "农业生物技术学报",
+   "name_cn": "农业生物技术学报",
+   "group": "中文核心（植物类）",
+   "journal_full": "农业生物技术学报",
+   "journal_abbr": "J. Agric. Biotechnol.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "space",
+    "family_upper": true,
+    "sep": ", ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "et_al_cjk": "等",
+    "cjk_sep": ", ",
+    "no_et_al_below": 4
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "type_mark"
+    },
+    {
+     "tag": "journal",
+     "lead": ". "
+    },
+    {
+     "tag": "year",
+     "lead": ", "
+    },
+    {
+     "tag": "volume",
+     "lead": ", "
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "GB/T 7714 顺序编码制。",
+   "sample": "张三, 李四, 王五. 水稻耐盐基因克隆[J]. 农业生物技术学报, 2020, 28(3): 123-130.",
+   "options": {
+    "italic_journal": false
+   }
+  },
+  {
+   "id": "cn-plant-physiology-journal",
+   "name": "植物生理学报",
+   "name_cn": "植物生理学报",
+   "group": "中文核心（植物类）",
+   "journal_full": "植物生理学报",
+   "journal_abbr": "Plant Physiol. J.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "space",
+    "family_upper": true,
+    "sep": ", ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "et_al_cjk": "等",
+    "cjk_sep": ", ",
+    "no_et_al_below": 4
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "type_mark"
+    },
+    {
+     "tag": "journal",
+     "lead": ". "
+    },
+    {
+     "tag": "year",
+     "lead": ", "
+    },
+    {
+     "tag": "volume",
+     "lead": ", "
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "GB/T 7714 顺序编码制。",
+   "sample": "张三, 李四, 王五. 水稻盐胁迫响应机制[J]. 植物生理学报, 2020, 56(3): 123-130.",
+   "options": {
+    "italic_journal": false
+   }
+  },
+  {
+   "id": "cn-acta-horticulturae",
+   "name": "园艺学报",
+   "name_cn": "园艺学报",
+   "group": "中文核心（植物类）",
+   "journal_full": "园艺学报",
+   "journal_abbr": "Acta Hortic. Sin.",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "space",
+    "family_upper": true,
+    "sep": ", ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "et_al_cjk": "等",
+    "cjk_sep": ", ",
+    "no_et_al_below": 4
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "type_mark"
+    },
+    {
+     "tag": "journal",
+     "lead": ". "
+    },
+    {
+     "tag": "year",
+     "lead": ", "
+    },
+    {
+     "tag": "volume",
+     "lead": ", "
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "GB/T 7714 顺序编码制。",
+   "sample": "张三, 李四, 王五. 番茄耐盐性研究[J]. 园艺学报, 2020, 47(3): 123-130.",
+   "options": {
+    "italic_journal": false
+   }
+  },
+  {
+   "id": "gbt7714",
+   "name": "GB/T 7714-2015（通用）",
+   "name_cn": "国标顺序编码制",
+   "group": "通用格式",
+   "journal_full": "",
+   "journal_abbr": "",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "space",
+    "family_upper": true,
+    "sep": ", ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "et_al_cjk": "等",
+    "cjk_sep": ", ",
+    "no_et_al_below": 4
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "type_mark"
+    },
+    {
+     "tag": "journal",
+     "lead": ". "
+    },
+    {
+     "tag": "year",
+     "lead": ", "
+    },
+    {
+     "tag": "volume",
+     "lead": ", "
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ": "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "国标顺序编码制，中文期刊与国内学位论文通用。",
+   "sample": "张三, 李四, 王五. 题名[J]. 刊名, 2020, 42(3): 123-130.",
+   "options": {
+    "italic_journal": false
+   }
+  },
+  {
+   "id": "apa",
+   "name": "APA 7th",
+   "name_cn": "美国心理学会格式",
+   "group": "通用格式",
+   "journal_full": "",
+   "journal_abbr": "",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot_space",
+    "sep": ", ",
+    "last_sep": ", & ",
+    "oxford_comma": true,
+    "max_count": 20,
+    "et_al": "et al.",
+    "no_et_al_below": 21
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "journal",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": ", ",
+     "italic": true
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ", "
+    },
+    {
+     "tag": "doi_url",
+     "lead": ". "
+    }
+   ],
+   "note": "APA 7：年份括号，刊名与卷号斜体，期号括号，DOI 链接。",
+   "sample": "Smith, J. A., Jones, B., & Wang, C. (2020). Article title here. Plant Physiology, 182(3), 123-130. https://doi.org/10.1104/pp.20.00001",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "vancouver",
+   "name": "Vancouver（医学/生物通用）",
+   "name_cn": "温哥华格式",
+   "group": "通用格式",
+   "journal_full": "",
+   "journal_abbr": "",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "max_count": 6,
+    "et_al": "et al.",
+    "no_et_al_below": 7
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ". "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "year",
+     "lead": ". "
+    },
+    {
+     "tag": "volume",
+     "lead": ";"
+    },
+    {
+     "tag": "issue",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "pages",
+     "lead": ":"
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Vancouver：作者最多列 6 位，刊名缩写，年;卷(期):页。",
+   "sample": "Smith JA, Jones B, Wang C. Article title here. Plant Physiol. 2020;182(3):123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "harvard",
+   "name": "Harvard（作者-年制）",
+   "name_cn": "哈佛格式",
+   "group": "通用格式",
+   "journal_full": "",
+   "journal_abbr": "",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "none",
+    "sep": ", ",
+    "last_sep": " and ",
+    "max_count": 3,
+    "et_al": "et al.",
+    "no_et_al_below": 4
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ", "
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Harvard：作者-年制，正文引用 (Smith et al., 2020)。",
+   "sample": "Smith JA, Jones B and Wang C (2020) Article title here. Plant Physiology 182, 123-130.",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "nature-generic",
+   "name": "Nature（通用）",
+   "name_cn": "自然格式",
+   "group": "通用格式",
+   "journal_full": "",
+   "journal_abbr": "",
+   "author_style": {
+    "name_order": "family_first",
+    "initial_dot": "dot_space",
+    "sep": ", ",
+    "last_sep": " & ",
+    "oxford_comma": false,
+    "max_count": 5,
+    "et_al": "et al.",
+    "no_et_al_below": 6
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": " "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ", "
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Nature 系列通用格式。",
+   "sample": "Smith, J. A., Jones, B. & Wang, C. Article title here. Nature 580, 123-130 (2020).",
+   "options": {
+    "italic_journal": true
+   }
+  },
+  {
+   "id": "science-generic",
+   "name": "Science（通用）",
+   "name_cn": "科学格式",
+   "group": "通用格式",
+   "journal_full": "",
+   "journal_abbr": "",
+   "author_style": {
+    "name_order": "given_first",
+    "initial_dot": "dot_space",
+    "sep": ", ",
+    "last_sep": ", and "
+   },
+   "template": [
+    {
+     "tag": "authors"
+    },
+    {
+     "tag": "title",
+     "lead": ", "
+    },
+    {
+     "tag": "journal_abbr",
+     "lead": ". ",
+     "italic": true
+    },
+    {
+     "tag": "volume",
+     "lead": " "
+    },
+    {
+     "tag": "pages",
+     "lead": ", "
+    },
+    {
+     "tag": "year",
+     "lead": " ",
+     "prefix": "(",
+     "suffix": ")"
+    },
+    {
+     "tag": "text",
+     "text": "."
+    }
+   ],
+   "note": "Science：名在前姓在后，年份末尾括号。",
+   "sample": "J. A. Smith, B. Jones, and C. Wang, Article title here. Plant Physiol. 182, 123-130 (2020).",
+   "options": {
+    "italic_journal": true
+   }
+  }
+ ]
+}

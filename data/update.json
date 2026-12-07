@@ -1,0 +1,4 @@
+{
+  "update_url": "",
+  "note": "填入你的发布地址（返回 JSON 的 URL，例如 https://raw.githubusercontent.com/<user>/<repo>/main/version.json），格式：{\"version\": \"1.5\", \"url\": \"下载页\", \"notes\": \"更新说明\"}"
+}

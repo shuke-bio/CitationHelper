@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>文献引用助手 — PDF / DOI / RIS，一键生成规范参考文献</title>
+<style>
+/* ============ 基础 ============ */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F6F8FC; --card:#fff; --line:#E6EAF2;
+  --ink:#0B1220; --soft:#4A5568; --mute:#8A94A6;
+  --blue:#2563EB; --indigo:#4F46E5; --blue-s:#EEF4FF;
+  --radius:20px;
+  --shadow:0 1px 2px rgba(11,18,32,.04),0 12px 32px -12px rgba(11,18,32,.10);
+}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{
+  font-family:"Microsoft YaHei UI","PingFang SC","Segoe UI",system-ui,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+
+/* ============ 毛玻璃导航 ============ */
+.nav{position:sticky;top:0;z-index:50;
+  background:rgba(246,248,252,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:.2s}
+.nav.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 24px -18px rgba(11,18,32,.35)}
+.nav-in{max-width:1120px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:800;font-size:17px}
+.brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+.nav-links{display:flex;gap:24px;margin-left:auto;font-size:14px;color:var(--soft)}
+.nav-links a{text-decoration:none;transition:.15s}
+.nav-links a:hover{color:var(--blue)}
+.nav-cta{display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#fff;
+  text-decoration:none;font-size:14px;font-weight:600;padding:9px 18px;border-radius:10px;transition:.18s}
+.nav-cta:hover{background:var(--blue);transform:translateY(-1px)}
+@media(max-width:860px){.nav-links{display:none}.nav-cta{margin-left:auto}}
+
+/* ============ Hero ============ */
+.hero{position:relative;padding:74px 0 40px;text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-260px -200px auto;height:720px;z-index:-2;
+  background:
+    radial-gradient(620px 340px at 30% 30%,rgba(37,99,235,.16),transparent 65%),
+    radial-gradient(620px 340px at 72% 22%,rgba(79,70,229,.14),transparent 65%);}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
+  background-image:linear-gradient(rgba(11,18,32,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(11,18,32,.045) 1px,transparent 1px);
+  background-size:44px 44px;
+  -webkit-mask-image:radial-gradient(760px 420px at 50% 0%,#000 30%,transparent 78%);
+  mask-image:radial-gradient(760px 420px at 50% 0%,#000 30%,transparent 78%);}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:6px 14px;font-size:13px;color:var(--soft);box-shadow:var(--shadow)}
+.pill .dot{width:7px;height:7px;border-radius:50%;background:#16A34A;
+  box-shadow:0 0 0 4px rgba(22,163,74,.15)}
+.pill b{color:var(--blue);font-weight:700}
+.hero h1{font-size:58px;line-height:1.2;letter-spacing:-1px;font-weight:800;margin:24px 0 16px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--blue),var(--indigo) 60%,#7C3AED);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .tagline{font-size:19px;color:var(--soft);max-width:640px;margin:0 auto}
+.hero .sub{margin-top:14px;font-size:14px;color:var(--mute);display:flex;gap:10px;
+  justify-content:center;flex-wrap:wrap}
+.hero .sub span{display:inline-flex;align-items:center;gap:6px}
+.hero .sub i{font-style:normal;color:#16A34A;font-weight:700}
+.cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;
+  font-size:16.5px;padding:17px 32px;border-radius:14px;transition:.18s;border:1px solid transparent}
+.btn svg{width:20px;height:20px}
+.btn-primary{color:#fff;background:linear-gradient(120deg,var(--blue),var(--indigo));
+  box-shadow:0 14px 30px -10px rgba(37,99,235,.55)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(37,99,235,.6)}
+.btn-primary small{font-weight:500;font-size:13px;opacity:.85}
+.btn-ghost{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:var(--shadow)}
+.btn-ghost:hover{border-color:#C6D4F5;color:var(--blue);transform:translateY(-2px)}
+.btn-note{margin-top:14px;font-size:13px;color:var(--mute)}
+.btn-note code{background:#EDF1F7;border:1px solid var(--line);padding:2px 7px;border-radius:6px;
+  font-size:12px;font-family:Consolas,monospace}
+.btn-note button{border:1px solid var(--line);background:#fff;color:var(--soft);font-size:12px;
+  padding:3px 11px;border-radius:7px;cursor:pointer;font-family:inherit;transition:.15s}
+.btn-note button:hover{color:var(--blue);border-color:#C6D4F5}
+
+/* 下载信息条 */
+.dl-meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+  border-radius:10px;padding:7px 13px;font-size:12.5px;color:var(--soft)}
+.chip b{color:var(--ink);font-weight:700}
+.chip svg,.panel h3 svg{width:16px;height:16px;fill:none;stroke:currentColor;
+  stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;color:var(--blue)}
+
+/* ============ 通用卡片/章节 ============ */
+section{padding:44px 0}
+.sec-head{text-align:center;margin-bottom:30px}
+.sec-eyebrow{font-size:12.5px;font-weight:700;letter-spacing:2px;color:var(--blue);text-transform:uppercase}
+.sec-head h2{font-size:32px;letter-spacing:-.5px;margin-top:8px}
+.sec-head p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* ============ 数据带 ============ */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{padding:26px 16px;text-align:center;position:relative;overflow:hidden}
+.stat .num{font-size:36px;font-weight:800;letter-spacing:-1px;
+  background:linear-gradient(120deg,var(--blue),var(--indigo));
+  -webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.1}
+.stat .lbl{font-size:13px;color:var(--mute);margin-top:8px}
+
+/* ============ Bento 功能 ============ */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.b{padding:26px;transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden}
+.b:hover{transform:translateY(-4px);border-color:#CBD9F7;
+  box-shadow:0 20px 44px -18px rgba(37,99,235,.28)}
+.b-4{grid-column:span 4}.b-3{grid-column:span 3}.b-2{grid-column:span 2}
+.b .ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  margin-bottom:16px;background:linear-gradient(135deg,var(--blue-s),#E7E9FF);
+  border:1px solid #E0E8FB;color:var(--blue)}
+.b .ico svg{width:22px;height:22px}
+.b h3{font-size:17px;margin-bottom:8px}
+.b p{font-size:14px;color:var(--soft)}
+.b .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.b .tags span{font-size:12px;color:var(--blue);background:var(--blue-s);
+  border:1px solid #DFE9FD;border-radius:7px;padding:3px 9px}
+.b-big{display:flex;gap:22px;align-items:center}
+.b-big .big-num{font-size:66px;font-weight:800;line-height:1;letter-spacing:-2px;
+  background:linear-gradient(140deg,var(--blue),#7C3AED);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.b-dark{background:linear-gradient(135deg,#0F1B3D,#1B2A5E);border-color:#1B2A5E;color:#fff}
+.b-dark h3{color:#fff}
+.b-dark p{color:#B9C6EA}
+.b-dark .ico{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.16);color:#9DB8FF}
+.b-dark .tags span{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.16);color:#C7D6FF}
+@media(max-width:900px){.b-4,.b-3,.b-2{grid-column:span 3}.b-big{flex-direction:column;align-items:flex-start}}
+@media(max-width:620px){.b-4,.b-3,.b-2{grid-column:span 6}}
+
+/* ============ 截图（浏览器框 + 选项卡） ============ */
+.tabs{display:flex;gap:8px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;color:var(--soft);font-size:13.5px;font-weight:600;
+  padding:9px 20px;border-radius:999px;cursor:pointer;font-family:inherit;transition:.16s}
+.tab:hover{color:var(--blue)}
+.tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.browser{border-radius:18px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 40px 80px -40px rgba(11,18,32,.35);background:#fff}
+.browser-bar{display:flex;align-items:center;gap:8px;background:#F1F4F9;
+  border-bottom:1px solid var(--line);padding:11px 16px}
+.browser-bar i{width:11px;height:11px;border-radius:50%;display:block}
+.browser-bar i:nth-child(1){background:#FF5F57}.browser-bar i:nth-child(2){background:#FEBC2E}
+.browser-bar i:nth-child(3){background:#28C840}
+.browser-bar .addr{flex:1;margin-left:12px;background:#fff;border:1px solid var(--line);
+  border-radius:8px;font-size:12px;color:var(--mute);padding:4px 12px;text-align:center}
+.shot-img{display:none;width:100%}
+.shot-img.active{display:block}
+.shot-cap{text-align:center;font-size:13px;color:var(--mute);margin-top:14px;min-height:22px}
+
+/* ============ 步骤 ============ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{padding:26px;position:relative}
+.step .n{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;color:#fff;background:linear-gradient(135deg,var(--blue),var(--indigo));
+  margin-bottom:14px;box-shadow:0 8px 18px -6px rgba(37,99,235,.5)}
+.step h4{font-size:16px;margin-bottom:6px}
+.step p{font-size:13.5px;color:var(--soft)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* ============ 模板 ============ */
+.tpl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tpl-card{padding:24px}
+.tpl-card.wide{grid-column:1/-1}
+.tpl-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.tpl-top h3{font-size:16px}
+.tpl-top .cnt{margin-left:auto;font-size:12px;font-weight:700;color:var(--blue);
+  background:var(--blue-s);border:1px solid #DFE9FD;border-radius:999px;padding:3px 11px}
+.tpl-top .zone{font-size:11.5px;color:var(--mute)}
+.jns{display:flex;flex-wrap:wrap;gap:7px}
+.jns span{font-size:12px;color:var(--soft);background:#F7F9FC;border:1px solid var(--line);
+  border-radius:8px;padding:4px 10px;transition:.15s}
+.jns span:hover{color:var(--blue);border-color:#C6D4F5;background:var(--blue-s)}
+.jns span.hot{color:var(--blue);border-color:#C6D4F5;background:var(--blue-s);font-weight:600}
+@media(max-width:760px){.tpl{grid-template-columns:1fr}}
+
+/* ============ 双列表 ============ */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{padding:26px}
+.panel h3{font-size:16px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.kv{display:flex;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.kv:last-child{border-bottom:none}
+.kv .k{flex:0 0 76px;color:var(--mute)}
+.kv .v{color:var(--soft)}
+.kv .v code{background:#EDF1F7;border:1px solid var(--line);padding:1px 6px;border-radius:5px;
+  font-size:12px;font-family:Consolas,monospace}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+
+/* ============ FAQ ============ */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:17px 22px;margin-bottom:12px;transition:.16s}
+.faq details[open]{border-color:#C6D4F5;box-shadow:var(--shadow)}
+.faq summary{cursor:pointer;font-weight:700;font-size:15px;list-style:none;outline:none;
+  display:flex;align-items:center;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";margin-left:auto;color:var(--blue);font-weight:700;font-size:18px}
+.faq details[open] summary::after{content:"－"}
+.faq p{margin:12px 0 0;font-size:14px;color:var(--soft);line-height:1.9}
+
+/* ============ 安装须知 ============ */
+.notice{max-width:820px;margin:0 auto;background:linear-gradient(180deg,#FFFDF4,#FFFBEB);
+  border:1px solid #F3E3AE;border-radius:18px;padding:24px 28px}
+.notice h3{font-size:15px;color:#8A6D00;display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.notice p{font-size:13.5px;color:#6B5A12;margin-bottom:10px;line-height:1.85}
+.notice .box{background:#fff;border:1px solid #F0E3B4;border-radius:12px;padding:14px 18px;margin:12px 0}
+.notice .box p{margin-bottom:7px;font-size:13px}
+.notice .box p:last-child{margin-bottom:0}
+.notice code{background:#F7F0D8;border:1px solid #EDE2B8;border-radius:5px;padding:1px 6px;
+  font-family:Consolas,monospace;font-size:12px;color:#6B5A12}
+
+/* ============ 底部 CTA ============ */
+.final{position:relative;overflow:hidden;border-radius:26px;padding:52px 40px;text-align:center;
+  background:linear-gradient(130deg,#12245C,#1D3BA8 55%,#4F46E5);color:#fff;
+  box-shadow:0 40px 80px -40px rgba(29,59,168,.7)}
+.final::before{content:"";position:absolute;inset:0;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:38px 38px;
+  -webkit-mask-image:radial-gradient(600px 300px at 50% 0,#000,transparent 75%);
+  mask-image:radial-gradient(600px 300px at 50% 0,#000,transparent 75%)}
+.final h2{font-size:30px;position:relative}
+.final p{color:#C4D2F7;margin-top:10px;font-size:15px;position:relative}
+.final .btn-white{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#12245C;
+  text-decoration:none;font-weight:800;font-size:16px;padding:16px 34px;border-radius:14px;
+  margin-top:24px;position:relative;transition:.18s;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+.final .btn-white:hover{transform:translateY(-2px)}
+.final .mini{margin-top:14px;font-size:12.5px;color:#A9BDF1;position:relative}
+
+/* ============ 页脚 ============ */
+footer{padding:40px 0 46px}
+.foot-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:24px}
+.dev,.rice{padding:24px 26px}
+.dev h3,.rice h3{font-size:16px;margin-bottom:6px}
+.dev p,.rice p{font-size:13.5px;color:var(--soft)}
+.dev a{color:var(--blue);text-decoration:none}
+.rice{background:linear-gradient(135deg,#F0FDF6,#E9FBF2);border-color:#C6EFD9}
+.rice .label{font-size:11.5px;color:#047857;letter-spacing:1px;display:flex;align-items:center;gap:7px;margin-bottom:8px}
+.rice .label i{width:7px;height:7px;border-radius:50%;background:#16A34A}
+.rice h3{color:#047857}
+.rice p{color:#166534}
+.rice a{display:inline-block;margin-top:12px;color:#047857;font-weight:700;font-size:13.5px;text-decoration:none}
+.rice a:hover{text-decoration:underline}
+.copy{text-align:center;font-size:12.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:22px}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .hero h1{font-size:36px}.hero .tagline{font-size:16px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .sec-head h2{font-size:26px}.final{padding:38px 22px}.final h2{font-size:24px}
+}
+.toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(20px);
+  background:#0B1220;color:#fff;font-size:14px;padding:11px 24px;border-radius:12px;
+  opacity:0;transition:.25s;pointer-events:none;z-index:99;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- ================= 导航 ================= -->
+<nav class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top"><img src="assets/app_64.png" alt="引">文献引用助手</a>
+    <div class="nav-links">
+      <a href="#features">功能</a><a href="#shots">界面</a>
+      <a href="#templates">模板库</a><a href="#faq">常见问题</a>
+    </div>
+    <a class="nav-cta" href="文献引用助手_v2.4_win64.zip" download>⬇ 下载 v2.4</a>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <!-- ================= Hero ================= -->
+  <header class="hero">
+    <span class="pill"><span class="dot"></span>最新版本 <b>v2.4</b> · 2026-12-07 更新</span>
+    <h1>拖 PDF、粘 DOI<br><span class="grad">参考文献自动排好</span></h1>
+    <p class="tagline">为科研人做的本地引用工具：PDF、RIS 文件直接拖入，DOI / 题目 / PubMed 引文、
+      知网与 NoteExpress 文本直接粘贴，自动识别题录，49 个期刊模板，一键导出规范格式的 Word 参考文献。</p>
+    <div class="sub">
+      <span><i>✓</i>PDF 全程本地</span><span><i>✓</i>Windows 免安装</span>
+      <span><i>✓</i>文献不上传</span><span><i>✓</i>免费使用</span>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="文献引用助手_v2.4_win64.zip" download id="dlbtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3v12"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+        下载 ZIP 压缩包 <small>69.6 MB</small></a>
+      <a class="btn btn-ghost" href="#shots">先看看界面 →</a>
+    </div>
+    <p class="btn-note">推荐 ZIP：浏览器不会拦截，解压后双击「文献引用助手.exe」即可运行<br>
+      安装包 69.6 MB 未随网页托管，若按钮无法下载请邮件索取：
+      <a href="mailto:shuke4358@gmail.com">shuke4358@gmail.com</a><br>
+      SHA256 <code>2D51477F01706AF5</code>… <button id="copyhash">复制完整校验值</button></p>
+    <div class="dl-meta">
+      <span class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/>
+        <path d="M12 4v16M3 12h18"/></svg><span><b>Windows 10 / 11</b> 64 位</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/>
+        <path d="m3 8 9 5 9-5M12 13v8"/></svg><span>解压后约 <b>158 MB</b></span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/>
+        <path d="m6 6 12 12"/></svg><span>无需 Python / 运行库</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/>
+        <path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>0</b> 次网络上传</span></span>
+    </div>
+  </header>
+
+  <!-- ================= 数据 ================= -->
+  <section style="padding-top:10px">
+    <div class="stats reveal">
+      <div class="stat card"><div class="num">49</div><div class="lbl">内置期刊模板</div></div>
+      <div class="stat card"><div class="num">24</div><div class="lbl">SCI 一区（2025 中科院分区）</div></div>
+      <div class="stat card"><div class="num">4</div><div class="lbl">导出格式 + 剪贴板带格式</div></div>
+      <div class="stat card"><div class="num">0</div><div class="lbl">文献上传，全程本地运行</div></div>
+    </div>
+  </section>
+
+  <!-- ================= Bento 功能 ================= -->
+  <section id="features">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Features</div>
+      <h2>该做的都做扎实了</h2>
+      <p>从导入文献到粘进 Word，中间每一步都不用手动排版</p>
+    </div>
+    <div class="bento">
+      <div class="card b b-4 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6 11 6 6 6-6"/>
+          <rect x="3" y="17" width="18" height="4" rx="2"/></svg></div>
+        <h3>四种导入方式，拖的粘的都行</h3>
+        <p>PDF、RIS 直接拖进窗口；没有 PDF 也能用——粘贴 DOI、文章题目、PubMed 的 NLM 引文，
+          或者知网 / NoteExpress 导出的题录文本，同样能识别。自动提取标题、作者、期刊、年卷期页、
+          电子附页号与 DOI，中英文文献分别走不同解析策略，结果即时生成。</p>
+        <div class="tags"><span>PDF 批量拖入</span><span>RIS 导入</span><span>DOI / 题目粘贴</span><span>NLM 引文</span><span>知网文本</span><span>中英文双语</span></div>
+      </div>
+      <div class="card b b-2 b-dark reveal">
+        <div class="b-big" style="flex-direction:column;align-items:flex-start;gap:14px">
+          <div class="big-num">49</div>
+          <div><h3>期刊模板内置</h3>
+            <p>按 2025 中科院分区整理，SCI 一区 24、二区 8、中文核心 11、通用格式 6。</p></div>
+        </div>
+        <div class="tags"><span>GB/T 7714</span><span>APA 7th</span><span>Vancouver</span></div>
+      </div>
+      <div class="card b b-2 reveal">
+        <div class="ico">☷</div>
+        <h3>标签自由排版</h3>
+        <p>点选添加、拖动排序；同义标签互斥，不会出现两个题目、重复页码。</p>
+      </div>
+      <div class="card b b-2 reveal">
+        <div class="ico">◱</div>
+        <h3>Word 导出排版好</h3>
+        <p>A4、悬挂缩进 0.74 cm、1.3 倍行距、宋体 + Times New Roman，刊名斜体保留。</p>
+      </div>
+      <div class="card b b-2 reveal">
+        <div class="ico">⧉</div>
+        <h3>复制带格式</h3>
+        <p>RTF 复制，粘进 Word 斜体仍在；可加序号、按导入顺序排序。</p>
+      </div>
+      <div class="card b b-3 reveal">
+        <div class="ico">✎</div>
+        <h3>识别不准可校对</h3>
+        <p>标题、作者、年卷期页逐字段人工修改，改完即参与排版；中文文献自动回退中文题名。</p>
+      </div>
+      <div class="card b b-3 reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round"><path d="M20 13A8 8 0 1 1 11 4a7 7 0 0 0 9 9Z"/></svg></div>
+        <h3>深色模式 + 大字体</h3>
+        <p>全局 14px 正文字号，标签按题录 / 作者 / 标识 / 标点 / 结构分组着色，长时间用不累眼。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 截图 ================= -->
+  <section id="shots">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Screenshots</div>
+      <h2>界面实拍</h2>
+      <p>左边拖文献，中间调格式，下面直接出结果</p>
+    </div>
+    <div class="tabs reveal">
+      <button class="tab active" data-shot="0">主界面</button>
+      <button class="tab" data-shot="1">校对文献</button>
+      <button class="tab" data-shot="2">深色模式</button>
+    </div>
+    <div class="browser reveal">
+      <div class="browser-bar"><i></i><i></i><i></i>
+        <div class="addr">文献引用助手 v2.4 · 本地应用</div></div>
+      <img class="shot-img active" src="assets/screenshot.png" alt="主界面：Plant Cell 格式生成结果">
+      <img class="shot-img" src="assets/ui_edit.png" alt="校对文献信息窗口">
+      <img class="shot-img" src="assets/ui_dark.png" alt="深色模式界面">
+    </div>
+    <p class="shot-cap" id="shotcap">主界面：标签顺序与标签库一一对应，生成结果即时刷新</p>
+  </section>
+
+  <!-- ================= 三步 ================= -->
+  <section>
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Getting started</div>
+      <h2>三步上手</h2>
+      <p>不需要安装，不需要配置环境</p>
+    </div>
+    <div class="steps">
+      <div class="card step reveal"><div class="n">1</div>
+        <h4>下载并解压</h4>
+        <p>解压 ZIP 到<strong>新文件夹</strong>，不要覆盖旧版目录，也不要在压缩包里直接运行。</p></div>
+      <div class="card step reveal"><div class="n">2</div>
+        <h4>双击运行</h4>
+        <p>进入文件夹，双击「文献引用助手.exe」。免安装、不写注册表，无需 Python。</p></div>
+      <div class="card step reveal"><div class="n">3</div>
+        <h4>导入文献出结果</h4>
+        <p>拖 PDF / RIS，或粘贴 DOI、题目、PubMed 引文。选期刊格式，复制或导出 Word；格式不对就调标签，可另存为自己的模板。</p></div>
+    </div>
+  </section>
+
+  <!-- ================= 模板库 ================= -->
+  <section id="templates">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Templates</div>
+      <h2>49 个内置模板，全部随软件自带</h2>
+      <p>无需联网下载，选中即用；还可以另存为自己的格式</p>
+    </div>
+    <div class="tpl">
+      <div class="card tpl-card wide reveal">
+        <div class="tpl-top"><h3>SCI 一区</h3><span class="zone">中科院 2025 分区</span>
+          <span class="cnt">24 本</span></div>
+        <div class="jns">
+          <span class="hot">Plant Cell</span><span class="hot">Plant Physiology</span>
+          <span class="hot">New Phytologist</span><span class="hot">Molecular Plant</span>
+          <span>The Plant Journal</span><span>Plant Biotechnology Journal</span>
+          <span>Plant, Cell &amp; Environment</span><span class="hot">Nature Plants</span>
+          <span>Trends in Plant Science</span><span>Plant Communications</span>
+          <span>Journal of Integrative Plant Biology</span><span>Science China Life Sciences</span>
+          <span>Annual Review of Plant Biology</span><span>Plant Phenomics</span>
+          <span>Horticultural Plant Journal</span><span>The Crop Journal</span>
+          <span>Theoretical and Applied Genetics</span><span class="hot">Rice</span>
+          <span>Journal of Integrative Agriculture</span><span>Field Crops Research</span>
+          <span>Pest Management Science</span><span>Postharvest Biology and Technology</span>
+          <span>Agriculture, Ecosystems &amp; Environment</span><span>Plant Diversity</span>
+        </div>
+      </div>
+      <div class="card tpl-card reveal">
+        <div class="tpl-top"><h3>SCI 二区</h3><span class="cnt">8 本</span></div>
+        <div class="jns">
+          <span>Journal of Experimental Botany</span><span>Annals of Botany</span>
+          <span>Plant Science</span><span>Frontiers in Plant Science</span>
+          <span>BMC Plant Biology</span><span>Plant Cell Reports</span>
+          <span>Environmental and Experimental Botany</span><span>Journal of Plant Physiology</span>
+        </div>
+      </div>
+      <div class="card tpl-card reveal">
+        <div class="tpl-top"><h3>中文核心</h3><span class="cnt">11 本</span></div>
+        <div class="jns">
+          <span class="hot">作物学报</span><span class="hot">中国农业科学</span><span class="hot">遗传（Hereditas）</span>
+          <span>植物学报</span><span>植物遗传资源学报</span><span>生物技术通报</span>
+          <span>分子植物育种</span><span>中国水稻科学</span><span>农业生物技术学报</span>
+          <span>植物生理学报</span><span>园艺学报</span>
+        </div>
+      </div>
+      <div class="card tpl-card wide reveal">
+        <div class="tpl-top"><h3>通用格式</h3><span class="zone">毕业论文 / 投稿兜底</span>
+          <span class="cnt">6 种</span></div>
+        <div class="jns">
+          <span class="hot">GB/T 7714-2015</span><span>APA 7th</span><span>Vancouver（医学/生物通用）</span>
+          <span>Harvard（作者-年制）</span><span>Nature（通用）</span><span>Science（通用）</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 格式 + 系统要求 ================= -->
+  <section>
+    <div class="two">
+      <div class="card panel reveal">
+        <h3><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/>
+          <path d="M14 3v5h5M9 13h6M9 17h6"/></svg>支持的格式</h3>
+        <div class="kv"><div class="k">输入</div>
+          <div class="v">PDF（中英文，需含文字层）· RIS（EndNote / NoteExpress 导出）·
+            DOI · 文章题目 · PubMed NLM 引文 · 知网 / NoteExpress 题录文本</div></div>
+        <div class="kv"><div class="k">导出</div>
+          <div class="v"><code>.docx</code> Word · <code>.txt</code> 纯文本 ·
+            <code>.rtf</code> 带格式 · <code>.html</code> 网页</div></div>
+        <div class="kv"><div class="k">剪贴板</div>
+          <div class="v">复制纯文本 / 复制带格式（RTF），可直接粘贴进 Word、WPS</div></div>
+        <div class="kv"><div class="k">暂不支持</div>
+          <div class="v">扫描件 PDF（无文字层，需先 OCR）· CAJ · 手写笔记识别</div></div>
+      </div>
+      <div class="card panel reveal">
+        <h3><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/>
+          <path d="M9 20h6M12 16v4"/></svg>系统要求</h3>
+        <div class="kv"><div class="k">系统</div><div class="v">Windows 10 / 11（64 位）</div></div>
+        <div class="kv"><div class="k">磁盘</div><div class="v">约 158 MB（解压后）</div></div>
+        <div class="kv"><div class="k">依赖</div><div class="v">无需安装 Python 或任何运行库</div></div>
+        <div class="kv"><div class="k">联网</div>
+          <div class="v">PDF / RIS 全本地解析；仅当粘贴 DOI 或题目时才查询 Crossref / OpenAlex 补全题录</div></div>
+        <div class="kv"><div class="k">当前版本</div><div class="v">v2.4 · 2026-12-07 · ZIP 69.6 MB</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">FAQ</div>
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq reveal">
+      <details open>
+        <summary>会把我的文献上传到服务器吗？</summary>
+        <p>不会上传任何文件。PDF / RIS 的解析、排版、导出全部在本机完成，不建立网络连接。
+          只有两种情况会联网：一是你主动粘贴 <strong>DOI 或文章题目</strong>时，程序会向 Crossref / OpenAlex
+          发一次公开题录查询（只传 DOI 或题目文字，不传 PDF、不传作者信息、不传个人数据）；
+          二是你主动点击「检查更新」并配置了更新源。其余功能全程离线可用。</p>
+      </details>
+      <details>
+        <summary>为什么 Windows 提示「未知发布者」或「SmartScreen 无法扫描」？</summary>
+        <p>因为没有购买代码签名证书（个人开发者的常见情况），系统无法验证发布者身份，
+          这不是病毒提示。推荐下载 ZIP：ZIP 本身不触发 exe 下载拦截，解压后再运行即可；
+          若仍被拦，点「更多信息」→「仍要运行」，每台电脑只需一次。</p>
+      </details>
+      <details>
+        <summary>识别出来的信息不准怎么办？</summary>
+        <p>点文献列表下方的「校对」，标题、作者、期刊、年卷期页、DOI 都能逐字段修改，
+          改完立即参与排版。不同出版社的 PDF 版式差异很大，遇到特别不规范的文件，
+          人工校对一遍是最稳妥的做法。</p>
+      </details>
+      <details>
+        <summary>学校要求的格式和内置模板不一样，能改吗？</summary>
+        <p>能。在「标签顺序」里增删标签、拖动排序，调整括号、分隔符、作者缩写方式、刊名斜体，
+          然后点「另存为自定义」就是自己的模板，下次直接选用；改乱了可以一键「还原」。</p>
+      </details>
+      <details>
+        <summary>扫描版 PDF 能用吗？</summary>
+        <p>不能直接使用。扫描件本质上是图片，没有文字层，程序读不出标题和作者。
+          请先用 OCR 工具把 PDF 转成含文字层的版本再拖入；或者手工在校对窗口填入信息，
+          照样能用模板排版。</p>
+      </details>
+      <details>
+        <summary>导出的 Word 是什么排版？</summary>
+        <p>A4 页面，上下边距 2.54 cm、左右 3.0 cm，悬挂缩进 0.74 cm，1.3 倍行距，两端对齐，
+          中文宋体 + 西文 Times New Roman 10.5 pt，刊名斜体保留。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ================= 安装须知 ================= -->
+  <section style="padding-top:0">
+    <div class="notice reveal">
+      <h3>⚠ 下载与首次运行须知</h3>
+      <p>本程序由个人开发者维护，<strong>没有购买代码签名证书</strong>，所以 Windows 可能提示
+        「SmartScreen 无法扫描」或「已保护你的电脑」。<strong>这不是病毒</strong>：
+        PDF / RIS 全部本地解析，文件不外传，可用 SHA256 校验文件完整性。</p>
+      <div class="box">
+        <p><strong>Edge / Chrome 下载被拦</strong>：点下载项右侧 <code>···</code> → 保留 →
+          显示详细信息 → 仍然保留</p>
+        <p><strong>运行被 SmartScreen 拦</strong>：点「更多信息」→「仍要运行」（每台电脑只需一次）</p>
+        <p><strong>为什么不提供单独的 exe</strong>：未签名的 exe 会被浏览器直接判为不安全文件；
+          本程序也需与运行库一起使用，ZIP 内已包含全部文件，解压即用。</p>
+      </div>
+      <p>验证完整性：在 ZIP 所在目录打开 PowerShell，运行
+        <code>Get-FileHash .\文献引用助手_v2.4_win64.zip -Algorithm SHA256</code>，
+        结果应为 <code>2D51477F01706AF5</code>…</p>
+    </div>
+  </section>
+
+  <!-- ================= 底部 CTA ================= -->
+  <section>
+    <div class="final reveal">
+      <h2>别再手打参考文献了</h2>
+      <p>下载、解压、导入文献，三分钟出第一版规范引用。</p>
+      <a class="btn-white" href="文献引用助手_v2.4_win64.zip" download>⬇ 免费下载 v2.4（69.6 MB）</a>
+      <div class="mini">Windows 10 / 11 64 位 · 免安装 · 完全本地运行</div>
+    </div>
+  </section>
+
+  <!-- ================= 页脚 ================= -->
+  <footer>
+    <div class="foot-grid">
+      <div class="card dev reveal">
+        <h3>开发者</h3>
+        <p>舒克 · <a href="mailto:shuke4358@gmail.com">shuke4358@gmail.com</a></p>
+        <p style="margin-top:8px;color:var(--mute);font-size:12.5px">
+          基于 PySide6（LGPLv3）、PyMuPDF（AGPL-3.0）、python-docx（MIT）构建，
+          第三方许可详见软件「关于」窗口。识别问题、模板需求、格式建议，欢迎邮件反馈。</p>
+      </div>
+    </div>
+    <div class="copy">文献引用助手 v2.4 · PDF 本地解析 · Windows 免安装<br>© 2026 舒克</div>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- 提示 ---------- */
+const toast = (msg) => {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 2200);
+};
+
+/* ---------- 复制 SHA256 ---------- */
+const HASH = "2D51477F01706AF5FB4608C7BB56BD47898B454C87AF7E7D25DEFD9F48D70FCD";
+document.getElementById("copyhash").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(HASH); toast("完整 SHA256 已复制"); }
+  catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = HASH; document.body.appendChild(ta); ta.select();
+    document.execCommand("copy"); ta.remove(); toast("完整 SHA256 已复制");
+  }
+});
+document.getElementById("dlbtn").addEventListener("click", () => {
+  toast("开始下载 ZIP（69.6 MB），完成后请解压再运行");
+});
+
+/* ---------- 截图选项卡 ---------- */
+const caps = [
+  "主界面：标签顺序与标签库一一对应，生成结果即时刷新",
+  "校对文献信息：识别不准的字段逐个人工修改，改完即参与排版",
+  "深色模式：标签按题录 / 作者 / 标识 / 标点 / 结构分组着色"
+];
+const tabs = document.querySelectorAll(".tab");
+const imgs = document.querySelectorAll(".shot-img");
+tabs.forEach(btn => btn.addEventListener("click", () => {
+  const i = Number(btn.dataset.shot);
+  tabs.forEach(b => b.classList.toggle("active", b === btn));
+  imgs.forEach((img, k) => img.classList.toggle("active", k === i));
+  document.getElementById("shotcap").textContent = caps[i];
+}));
+
+/* ---------- 导航滚动阴影 ---------- */
+const nav = document.getElementById("nav");
+addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), {passive:true});
+
+/* ---------- 滚动显现 ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, {threshold:.08});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>

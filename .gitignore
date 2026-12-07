@@ -1,0 +1,25 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---------- 构建产物（PyInstaller 输出，约 190 MB，不入库） ----------
+build/
+dist/
+.publish_tmp/
+
+# ---------- 发行压缩包（走 GitHub Releases 发布，不入库） ----------
+*.zip
+
+# ---------- 根目录临时截图 / 调试图片 ----------
+/*.png
+/*.jpg
+/*.jpeg
+
+# ---------- 编辑器 / 系统 ----------
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.log
