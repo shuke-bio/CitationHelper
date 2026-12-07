@@ -12,6 +12,7 @@ Windows 10 / 11 64 位 · 免安装 · 全本地解析 · 免费使用
 
 | 方式 | 链接 |
 |---|---|
+| 在线下载页 | [shuke-bio.github.io/citation-helper](https://shuke-bio.github.io/citation-helper/) |
 | 最新版压缩包（直链） | [citation-helper_v2.4_win64.zip](https://github.com/shuke-bio/citation-helper/releases/latest/download/citation-helper_v2.4_win64.zip) |
 | 全部版本 | [Releases](https://github.com/shuke-bio/citation-helper/releases) |
 
@@ -114,6 +115,13 @@ pwsh -ExecutionPolicy Bypass -File tools\slim_dist.ps1
 `version.json` 已放在仓库根目录，可按需挂到任意可访问的静态地址（GitHub Pages、jsDelivr、自有服务器）。默认留空，不联网。
 
 ---
+
+## 下载页（官网单页）
+
+`下载页/index.html` 就是官网首页：改完 push 到 `main`，`.github/workflows/pages.yml` 会自动部署到
+<https://shuke-bio.github.io/citation-helper/>（约 30 秒），不需要再手动上传到任何托管平台。
+
+按钮指向 `releases/latest/download/` 直链，因此**换版本只需发新 Release 并改页面上的版本号与 SHA256**，链接本身不变。
 
 ## 目录结构
 
