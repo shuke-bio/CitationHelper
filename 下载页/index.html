@@ -298,8 +298,7 @@ footer{padding:40px 0 46px}
     <p class="btn-note">解压后双击「文献引用助手.exe」即可运行，免安装<br>
       下载入口任选其一：
       <a href="https://4mk3pp7gahv4z.doubao.link/app/app_17jpfqgwg8z" target="_blank" rel="noopener">豆包页</a> ·
-      <a href="https://shuke-bio.github.io/citation-helper/" target="_blank" rel="noopener">GitHub Pages 页</a><br>
-      SHA256 <code>2D51477F01706AF5</code>… <button id="copyhash">复制完整校验值</button></p>
+      <a href="https://shuke-bio.github.io/citation-helper/" target="_blank" rel="noopener">GitHub Pages 页</a></p>
     <div class="dl-meta">
       <span class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/>
         <path d="M12 4v16M3 12h18"/></svg><span><b>Windows 10 / 11</b> 64 位</span></span>
@@ -565,9 +564,8 @@ footer{padding:40px 0 46px}
         <p><strong>下载很慢或中途失败</strong>：压缩包存放在 GitHub，国内网络可能不稳定。
           可换成手机热点重试，或到 Releases 页面点其余镜像；仍不行就邮件索取，直接回传 ZIP。</p>
       </div>
-      <p>验证完整性：在 ZIP 所在目录打开 PowerShell，运行
-        <code>Get-FileHash .\citation-helper_v2.4_win64.zip -Algorithm SHA256</code>，
-        结果应为 <code>2D51477F01706AF5</code>…</p>
+      <p>文件校验值（SHA256）与全部历史版本可在
+        <a href="https://github.com/shuke-bio/citation-helper/releases" target="_blank" rel="noopener">Releases 页面</a>查看，一般无需关心。</p>
     </div>
   </section>
 
@@ -608,16 +606,7 @@ const toast = (msg) => {
   setTimeout(() => t.classList.remove("show"), 2200);
 };
 
-/* ---------- 复制 SHA256 ---------- */
-const HASH = "2D51477F01706AF5FB4608C7BB56BD47898B454C87AF7E7D25DEFD9F48D70FCD";
-document.getElementById("copyhash").addEventListener("click", async () => {
-  try { await navigator.clipboard.writeText(HASH); toast("完整 SHA256 已复制"); }
-  catch (e) {
-    const ta = document.createElement("textarea");
-    ta.value = HASH; document.body.appendChild(ta); ta.select();
-    document.execCommand("copy"); ta.remove(); toast("完整 SHA256 已复制");
-  }
-});
+/* ---------- 下载按钮提示 ---------- */
 document.getElementById("dlbtn").addEventListener("click", () => {
   toast("已在新标签页打开下载（69.6 MB），下完请解压再运行");
 });
