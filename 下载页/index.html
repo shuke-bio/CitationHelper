@@ -301,9 +301,9 @@ footer{padding:40px 0 46px}
       <a href="https://github.com/shuke-bio/citation-helper/releases" target="_blank" rel="noopener">Releases 页面</a>
       重试，或邮件索取：<a href="mailto:shuke4358@gmail.com">shuke4358@gmail.com</a><br>
       SHA256 <code>2D51477F01706AF5</code>… <button id="copyhash">复制完整校验值</button></p>
-    <p class="btn-note" id="mirror-row" style="display:none">
-      打不开本站或下载卡住时，可改用镜像入口：
-      <a id="mirror-a" href="#" target="_blank" rel="noopener"></a></p>
+    <p class="btn-note">两个下载入口，内容一样，任选：
+      <a href="https://4mk3pp7gahv4z.doubao.link/app/app_17jpfqgwg8z" target="_blank" rel="noopener">豆包页</a> ·
+      <a href="https://shuke-bio.github.io/citation-helper/" target="_blank" rel="noopener">GitHub Pages 页</a></p>
     <div class="dl-meta">
       <span class="chip"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/>
         <path d="M12 4v16M3 12h18"/></svg><span><b>Windows 10 / 11</b> 64 位</span></span>
@@ -650,20 +650,6 @@ const io = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
 }, {threshold:.08});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
-
-/* ---------- 镜像入口：按当前域名自动指向另一个站点 ---------- */
-(function () {
-  const onDoubao = location.hostname.indexOf("doubao.link") > -1;
-  const mirror = onDoubao
-    ? ["https://shuke-bio.github.io/citation-helper/", "GitHub Pages 镜像页"]
-    : ["https://4mk3pp7gahv4z.doubao.link/app/app_17jpfqgwg8z", "豆包镜像页"];
-  const row = document.getElementById("mirror-row");
-  if (!row) return;
-  const a = document.getElementById("mirror-a");
-  a.href = mirror[0];
-  a.textContent = mirror[1];
-  row.style.display = "";
-})();
 </script>
 </body>
 </html>
