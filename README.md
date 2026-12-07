@@ -1,4 +1,4 @@
-# 文献引用助手 (CitationHelper)
+# 文献引用助手 (Citation Helper)
 
 把下载好的文献 PDF 拖进来，选一个期刊格式，一键生成能直接粘进正文 References 的规范引用列表。
 
@@ -12,8 +12,8 @@ Windows 10 / 11 64 位 · 免安装 · 全本地解析 · 免费使用
 
 | 方式 | 链接 |
 |---|---|
-| 最新版压缩包（直链） | [CitationHelper_v2.4_win64.zip](https://github.com/shuke-bio/CitationHelper/releases/latest/download/CitationHelper_v2.4_win64.zip) |
-| 全部版本 | [Releases](https://github.com/shuke-bio/CitationHelper/releases) |
+| 最新版压缩包（直链） | [citation-helper_v2.4_win64.zip](https://github.com/shuke-bio/citation-helper/releases/latest/download/citation-helper_v2.4_win64.zip) |
+| 全部版本 | [Releases](https://github.com/shuke-bio/citation-helper/releases) |
 
 **v2.4 · 69.6 MB · ZIP 已包含全部运行库**
 
@@ -26,7 +26,7 @@ SHA256（大写）:
 校验方法（在 ZIP 所在目录打开 PowerShell）：
 
 ```powershell
-Get-FileHash .\CitationHelper_v2.4_win64.zip -Algorithm SHA256
+Get-FileHash .\citation-helper_v2.4_win64.zip -Algorithm SHA256
 ```
 
 ### 使用
@@ -156,4 +156,4 @@ tests/                     健康检查、端到端、引擎与界面测试
 
 本工具仅用于整理参考文献格式，元数据由 Crossref 等公开接口提供，**引用前请自行核对卷期页与作者**。因格式错误导致的投稿问题，作者不承担责任。
 
-识别不准、模板缺失、格式建议，欢迎提 [Issue](https://github.com/shuke-bio/CitationHelper/issues)。
+识别不准、模板缺失、格式建议，欢迎提 [Issue](https://github.com/shuke-bio/citation-helper/issues)。
