@@ -1,0 +1,5 @@
+{
+  "version": "2.5",
+  "url": "https://github.com/shuke-bio/citation-helper/releases/latest",
+  "notes": "v2.5：关于窗口的「检查更新」已接入更新源，可直接识别新版本并跳转下载页。"
+}

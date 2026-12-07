@@ -13,21 +13,21 @@ Windows 10 / 11 64 位 · 免安装 · 全本地解析 · 免费使用
 | 方式 | 链接 |
 |---|---|
 | 在线下载页 | [shuke-bio.github.io/citation-helper](https://shuke-bio.github.io/citation-helper/) |
-| 最新版压缩包（直链） | [citation-helper_v2.4_win64.zip](https://github.com/shuke-bio/citation-helper/releases/latest/download/citation-helper_v2.4_win64.zip) |
+| 最新版压缩包（直链） | [citation-helper_v2.5_win64.zip](https://github.com/shuke-bio/citation-helper/releases/latest/download/citation-helper_v2.5_win64.zip) |
 | 全部版本 | [Releases](https://github.com/shuke-bio/citation-helper/releases) |
 
-**v2.4 · 69.6 MB · ZIP 已包含全部运行库**
+**v2.5 · 71.0 MB · ZIP 已包含全部运行库**
 
 SHA256（大写）:
 
 ```
-2D51477F01706AF5FB4608C7BB56BD47898B454C87AF7E7D25DEFD9F48D70FCD
+42E1DD9283FBFF8D9A81E65DE6B204F66E603183251A0480FF1D09A9CE4B4BEB
 ```
 
 校验方法（在 ZIP 所在目录打开 PowerShell）：
 
 ```powershell
-Get-FileHash .\citation-helper_v2.4_win64.zip -Algorithm SHA256
+Get-FileHash .\citation-helper_v2.5_win64.zip -Algorithm SHA256
 ```
 
 ### 使用

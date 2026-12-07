@@ -1,4 +1,4 @@
 {
-  "update_url": "",
-  "note": "填入你的发布地址（返回 JSON 的 URL，例如 https://raw.githubusercontent.com/<user>/<repo>/main/version.json），格式：{\"version\": \"1.5\", \"url\": \"下载页\", \"notes\": \"更新说明\"}"
+  "update_url": "https://shuke-bio.github.io/citation-helper/update.json",
+  "note": "update_url 指向静态 JSON；返回 {\"version\": \"2.5\", \"url\": \"下载页\", \"notes\": \"更新说明\"}"
 }
